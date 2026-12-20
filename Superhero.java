@@ -5,14 +5,51 @@ public class Superhero {
   private boolean life;
   private int weaponStrength;
 
-  // TODO #1: Add missing constructors. Note that the life attribute should default to true and the weaponStrength attribute should default to 0.
+  // Step 1: weapon strength is a random number from 1 to 10
+  public Superhero(String name, String costume, String weapon) {
+    this.name = name;
+    this.costume = costume;
+    this.weapon = weapon;
+    this.life = true;
+    this.weaponStrength = (int) (Math.random() * 10) + 1;
+  }
 
-  // TODO #2: Add missing methods.
-  
-  // TODO #3: Including a toString() method (see topic 1.15 Strings in the CSAwesome2 textbook) to help with printing out the Superhero details.
-  public String toString(){
-  // all your code below to create a string with details
-    String superHeroDetails = "";
+  // Step 2: choose the weapon strength yourself
+  public Superhero(String name, String costume, String weapon, int weaponStrength) {
+    this.name = name;
+    this.costume = costume;
+    this.weapon = weapon;
+    this.life = true;
+    this.weaponStrength = weaponStrength;
+  }
+
+  // Step 3: accessors needed by superheroFight()
+  public String getName() {
+    return name;
+  }
+
+  public String getWeapon() {
+    return weapon;
+  }
+
+  public int getWeaponStrength() {
+    return weaponStrength;
+  }
+
+  public boolean isAlive() {
+    return life;
+  }
+
+  public void loseLife() {
+    life = false;
+  }
+
+  public String toString() {
+    String superHeroDetails = name + " wearing a " + costume + " with " + weapon
+        + " (strength " + weaponStrength + ")";
+    if (!life) {
+      superHeroDetails += " [defeated]";
+    }
     return superHeroDetails;
   }
 }
