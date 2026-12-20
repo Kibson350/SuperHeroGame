@@ -5,7 +5,16 @@ public class Superhero {
   private boolean life;
   private int weaponStrength;
 
-  // Step 1: weapon strength is a random number from 1 to 10
+  // Part 3, step 1: default constructor
+  public Superhero() {
+    this.name = "No name";
+    this.costume = "a t-shirt";
+    this.weapon = "fist";
+    this.life = true;
+    this.weaponStrength = 0;
+  }
+
+  // Part 2, step 1: random weapon strength from 1 to 10
   public Superhero(String name, String costume, String weapon) {
     this.name = name;
     this.costume = costume;
@@ -14,7 +23,7 @@ public class Superhero {
     this.weaponStrength = (int) (Math.random() * 10) + 1;
   }
 
-  // Step 2: choose the weapon strength yourself
+  // Part 2, step 2: choose the weapon strength yourself
   public Superhero(String name, String costume, String weapon, int weaponStrength) {
     this.name = name;
     this.costume = costume;
@@ -23,7 +32,6 @@ public class Superhero {
     this.weaponStrength = weaponStrength;
   }
 
-  // Step 3: accessors needed by superheroFight()
   public String getName() {
     return name;
   }
@@ -42,6 +50,21 @@ public class Superhero {
 
   public void loseLife() {
     life = false;
+  }
+
+  // Part 3, step 2a: weaponStrength plus a random number from 1 to powerLevel
+  public int specialAttack(int powerLevel) {
+    return weaponStrength + (int) (Math.random() * powerLevel) + 1;
+  }
+
+  // Part 3, step 2b: set weaponStrength to a random number from 1 to 10
+  public void setWeaponStrength() {
+    this.weaponStrength = (int) (Math.random() * 10) + 1;
+  }
+
+  // Part 3, step 2c: set weaponStrength to a given value
+  public void setWeaponStrength(int weaponStrength) {
+    this.weaponStrength = weaponStrength;
   }
 
   public String toString() {
